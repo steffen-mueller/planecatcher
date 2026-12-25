@@ -16,6 +16,8 @@ export function createAuth(env: Env, origin: string) {
         prompt: "select_account",
       },
     },
+    // Nur für den lokalen Test-Login. Live gibt es ausschließlich Google.
+    emailAndPassword: { enabled: import.meta.env.DEV },
     advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] } },
   });
 }

@@ -7,6 +7,17 @@ app.on(["GET", "POST"], "/api/auth/*", (c) =>
   createAuth(c.env, new URL(c.req.url).origin).handler(c.req.raw),
 );
 
+// Lokaler Test-Login ohne Google. Vite entfernt den Block aus dem veröffentlichten Build, die CI prüft das.
+if (import.meta.env.DEV) {
+  app.post("/api/dev/login", async (c) => {
+    const auth = createAuth(c.env, new URL(c.req.url).origin);
+    const credentials = { email: "testpilot@example.com", password: "nur-lokal-testpilot" };
+    const signIn = await auth.api.signInEmail({ body: credentials, asResponse: true });
+    if (signIn.ok) return signIn;
+    return auth.api.signUpEmail({ body: { ...credentials, name: "Testpilot" }, asResponse: true });
+  });
+}
+
 app.get("/api/hello", async (c) => {
   const auth = createAuth(c.env, new URL(c.req.url).origin);
   const session = await auth.api.getSession({ headers: c.req.raw.headers });

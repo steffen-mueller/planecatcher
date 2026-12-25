@@ -14,11 +14,12 @@ Voraussetzung ist Node 24.
    ```sh
    npm ci
    cp .dev.vars.example .dev.vars   # danach die Werte ausfüllen
-   npm run db:migrate:local
-   npm run dev
+   npm run dev                      # führt auch die lokalen Migrationen aus
    ```
 
-Die App läuft dann auf http://localhost:5173. Service Worker und Installation gibt es nur im fertigen Build: `npm run preview` startet ihn auf Port 4173. Für den Login dort muss auch `http://localhost:4173/api/auth/callback/google` im OAuth-Client eingetragen sein.
+Die App läuft dann auf http://localhost:5173, mit eigener lokaler Datenbank. Über „Als Testpilot anmelden (nur lokal)“ geht der Login dort auch ohne Google. Dieser Weg fehlt im veröffentlichten Build, auch bei `npm run preview`.
+
+Service Worker und Installation gibt es nur im fertigen Build: `npm run preview` startet ihn auf Port 4173. Für den Login dort muss auch `http://localhost:4173/api/auth/callback/google` im OAuth-Client eingetragen sein.
 
 ## Einmalig: Cloudflare einrichten
 

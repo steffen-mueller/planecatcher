@@ -49,6 +49,14 @@ function Login() {
     }
   }
 
+  async function devSignIn() {
+    setBusy(true);
+    const res = await fetch("/api/dev/login", { method: "POST" }).catch(() => null);
+    if (res?.ok) return location.replace("/");
+    setError("Der Test-Login hat nicht geklappt. Läuft die Migration?");
+    setBusy(false);
+  }
+
   return (
     <div className="space-y-4">
       <p className="text-sky-200">Melde dich an, um Flugzeuge zu sammeln.</p>
@@ -56,6 +64,16 @@ function Login() {
       <button type="button" onClick={signIn} disabled={busy} className={primaryButton}>
         Mit Google anmelden
       </button>
+      {import.meta.env.DEV && (
+        <button
+          type="button"
+          onClick={devSignIn}
+          disabled={busy}
+          className="w-full cursor-pointer rounded-xl border border-dashed border-amber-200 px-5 py-3 text-amber-200"
+        >
+          Als Testpilot anmelden (nur lokal)
+        </button>
+      )}
     </div>
   );
 }

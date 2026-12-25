@@ -102,3 +102,11 @@ test("ein Google-Konto kann sich wiederholt anmelden, ohne doppelt angelegt zu w
   expect(await greeting.json()).toEqual({ message: "Hallo Testperson!" });
   expect(await userCount()).toBe(1);
 });
+
+test("der lokale Test-Login funktioniert wiederholt mit demselben Nutzer", async () => {
+  const devLogin = () => app.request(`${ORIGIN}/api/dev/login`, { method: "POST" }, env);
+  await devLogin();
+  const greeting = await hello(cookies(await devLogin()));
+  expect(await greeting.json()).toEqual({ message: "Hallo Testpilot!" });
+  expect(await userCount()).toBe(1);
+});

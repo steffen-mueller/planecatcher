@@ -27,6 +27,7 @@
     "vitest": "^5.1.2"
   },
   "scripts": {
+    "predev": "npm run db:migrate:local",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite build && vite preview",
