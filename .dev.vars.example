@@ -1,0 +1,6 @@
+# Kopieren nach .dev.vars und ausfüllen (wird nicht eingecheckt)
+# Zufälliger Wert, z. B. aus: openssl rand -base64 32
+BETTER_AUTH_SECRET=
+# Google Cloud Console > APIs & Dienste > Anmeldedaten
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=

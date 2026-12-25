@@ -1,0 +1,47 @@
+{
+  "name": "planecatcher",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "better-auth": "^1.7.32",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "cf": "^1.4.0",
+    "drizzle-kit": "^0.31.11",
+    "miniflare": "^5.20261217.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite build && vite preview",
+    "typecheck": "npm run types && tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "cf d1 migrations apply $npm_package_config_d1 --dir drizzle --local",
+    "db:migrate:remote": "cf d1 migrations apply $npm_package_config_d1 --dir drizzle",
+    "deploy": "cf deploy",
+    "types": "cf workers types"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "config": {
+    "d1": "0678b46e-4eaa-4654-886a-556493bdab05"
+  }
+}
